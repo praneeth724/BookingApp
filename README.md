@@ -181,19 +181,23 @@ A few requests exercised through the Postman collection:
 
 **Register a user**
 
-![Register](docs/screenshots/register.png)
+![Register] <img width="1920" height="1080" alt="Screenshot (3392)" src="https://github.com/user-attachments/assets/54527230-2b00-494b-a0b6-0f178bf578bc" />
+
 
 **Create a service**
 
-![Create Service](docs/screenshots/create-service.png)
+![Create Service]<img width="1920" height="1080" alt="Screenshot (3391)" src="https://github.com/user-attachments/assets/7f070301-5813-4ac9-b4a4-1a64767df964" />
+
 
 **Get all services (paginated, searchable, filterable)**
 
-![Get All Services](docs/screenshots/get-all-services.png)
+![Get All Services]<img width="1920" height="1080" alt="Screenshot (3394)" src="https://github.com/user-attachments/assets/d016e530-1c0e-4e00-a3f9-2f5baadd8189" />
+
 
 **Health check**
 
-![Health](docs/screenshots/health.png)
+![Health]<img width="1920" height="1080" alt="Screenshot (3393)" src="https://github.com/user-attachments/assets/c683cc45-ecca-4d66-ace5-a743f43e91b4" />
+
 
 ## API Endpoints
 
