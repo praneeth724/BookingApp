@@ -1,0 +1,51 @@
+# Render Blueprint — provisions a free PostgreSQL database and the NestJS API.
+# Deploy: Render Dashboard -> New -> Blueprint -> connect this repo.
+databases:
+  - name: booking-platform-db
+    plan: free
+    databaseName: booking_platform
+    user: booking_user
+
+services:
+  - type: web
+    name: booking-platform-api
+    runtime: node
+    plan: free
+    # --include=dev ensures build tools (nest CLI) are installed even with NODE_ENV=production.
+    buildCommand: npm install --include=dev && npm run build
+    # Apply migrations, seed demo data (idempotent), then start the server.
+    startCommand: npm run migration:run:prod && npm run seed:prod && npm run start:prod
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_HOST
+        fromDatabase:
+          name: booking-platform-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: booking-platform-db
+          property: port
+      - key: DB_USERNAME
+        fromDatabase:
+          name: booking-platform-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: booking-platform-db
+          property: password
+      - key: DB_NAME
+        fromDatabase:
+          name: booking-platform-db
+          property: database
+      - key: DB_SSL
+        value: 'true'
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_ACCESS_EXPIRES_IN
+        value: 15m
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_EXPIRES_IN
+        value: 7d
