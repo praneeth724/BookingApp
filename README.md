@@ -18,8 +18,8 @@ A REST API for managing **services** and **customer bookings**, built with **Nes
 8. [Database Setup](#database-setup)
 9. [Running Migrations](#running-migrations)
 10. [Running the Application](#running-the-application)
-11. [Running with Docker](#running-with-docker)
-12. [API Documentation](#api-documentation)
+11. [API Documentation](#api-documentation)
+12. [Screenshots](#screenshots)
 13. [API Endpoints](#api-endpoints)
 14. [Business Rules](#business-rules)
 15. [Running Tests](#running-tests)
@@ -33,7 +33,7 @@ A REST API for managing **services** and **customer bookings**, built with **Nes
 The Booking Platform API allows authenticated staff to manage a catalogue of
 services (e.g. haircut, massage, consultation) and lets customers create bookings
 against those services. It implements JWT authentication, input validation,
-consistent error handling, pagination, filtering, and Swagger documentation.
+consistent error handling, pagination, and filtering.
 
 ## Tech Stack
 
@@ -45,9 +45,8 @@ consistent error handling, pagination, filtering, and Swagger documentation.
 | ORM            | TypeORM (migration-based)       |
 | Auth           | JWT (access + refresh) + Passport |
 | Validation     | class-validator / class-transformer |
-| Docs           | Swagger (OpenAPI) + Postman collection |
+| Docs           | Postman collection              |
 | Testing        | Jest                            |
-| Containerization | Docker + docker-compose       |
 
 ## Features
 
@@ -62,8 +61,7 @@ consistent error handling, pagination, filtering, and Swagger documentation.
 - ✅ **Pagination** on all list endpoints
 - ✅ **Search** (services by title, bookings by customer name/email)
 - ✅ **Filter** bookings by status / service; services by active state
-- ✅ **Swagger** documentation + **Postman** collection
-- ✅ **Docker** support (app + database)
+- ✅ **Postman** collection for exercising every endpoint
 - ✅ Request **validation** with a global `ValidationPipe`
 - ✅ **Global exception handling** with a consistent error envelope
 - ✅ **Unit tests** for auth and booking business rules
@@ -75,7 +73,7 @@ consistent error handling, pagination, filtering, and Swagger documentation.
 
 ```
 src/
-├── main.ts                  # App bootstrap (pipes, filters, Swagger)
+├── main.ts                  # App bootstrap (pipes, filters)
 ├── app.module.ts            # Root module (config + TypeORM + features)
 ├── app.controller.ts        # Health check
 ├── config/
@@ -97,7 +95,7 @@ src/
 
 - **Node.js** ≥ 20
 - **npm** ≥ 10
-- **PostgreSQL** ≥ 13 running locally — *or* **Docker** (recommended, zero local DB setup)
+- **PostgreSQL** ≥ 13 running locally
 
 ## Environment Variables
 
@@ -133,13 +131,7 @@ cp .env.example .env      # then edit values as needed
 
 ## Database Setup
 
-**Option A — Docker (recommended).** Start just the database:
-
-```bash
-docker compose up -d db
-```
-
-**Option B — Local PostgreSQL.** Create the database manually:
+Create the database in your local PostgreSQL instance:
 
 ```sql
 CREATE DATABASE booking_platform;
@@ -175,23 +167,33 @@ npm run start:prod
 ```
 
 The API is served at **http://localhost:3000/api**
-Swagger docs at **http://localhost:3000/api/docs**
-
-## Running with Docker
-
-Run the **entire stack** (database + API, migrations applied automatically):
-
-```bash
-docker compose up --build
-```
-
-- API: http://localhost:3000/api
-- Swagger: http://localhost:3000/api/docs
 
 ## API Documentation
 
-- **Swagger UI:** `http://localhost:3000/api/docs` (interactive, supports the Bearer token via the *Authorize* button)
 - **Postman:** import [`docs/booking-platform.postman_collection.json`](docs/booking-platform.postman_collection.json)
+  into Postman. It includes a request for every endpoint, grouped by module
+  (Auth, Services, Bookings, Health), with the Bearer token wired up via a
+  `baseUrl` variable.
+
+## Screenshots
+
+A few requests exercised through the Postman collection:
+
+**Register a user**
+
+![Register](docs/screenshots/register.png)
+
+**Create a service**
+
+![Create Service](docs/screenshots/create-service.png)
+
+**Get all services (paginated, searchable, filterable)**
+
+![Get All Services](docs/screenshots/get-all-services.png)
+
+**Health check**
+
+![Health](docs/screenshots/health.png)
 
 ## API Endpoints
 

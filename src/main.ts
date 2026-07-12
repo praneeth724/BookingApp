@@ -1,7 +1,6 @@
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 
@@ -28,25 +27,11 @@ async function bootstrap() {
   // Consistent error envelope for every thrown exception.
   app.useGlobalFilters(new AllExceptionsFilter());
 
-  // Swagger / OpenAPI docs at /api/docs.
-  const swaggerConfig = new DocumentBuilder()
-    .setTitle('Booking Platform API')
-    .setDescription(
-      'REST API for managing services and customer bookings (EN2H technical assignment).',
-    )
-    .setVersion('1.0')
-    .addBearerAuth()
-    .build();
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('api/docs', app, document);
-
   const port = configService.get<number>('PORT') || 3000;
   await app.listen(port);
 
   // eslint-disable-next-line no-console
   console.log(`🚀 Application running on http://localhost:${port}/api`);
-  // eslint-disable-next-line no-console
-  console.log(`📚 Swagger docs available at http://localhost:${port}/api/docs`);
 }
 
 bootstrap();
